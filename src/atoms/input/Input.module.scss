@@ -43,7 +43,6 @@
 
   transition:
     border-color var(--motion-fast) var(--motion-easing),
-    box-shadow var(--motion-fast) var(--motion-easing),
     background-color var(--motion-fast) var(--motion-easing);
 
   &::placeholder {
@@ -54,7 +53,6 @@
   &:focus {
     outline: none;
     border-color: var(--colors-focus);
-    box-shadow: 0 0 0 var(--focus-ring-width) var(--colors-focus);
   }
 
   &:disabled {
@@ -103,11 +101,6 @@
     line-height: 1;
     color: var(--colors-focus);
     transform: translateY(-50%);
-  }
-
-  &:focus {
-    border-width: 2px;
-    box-shadow: none;
   }
 
   &:focus + .floatingLabel {
@@ -260,15 +253,7 @@
 
   &:focus {
     border-color: var(--colors-error);
-    box-shadow: 0 0 0 var(--focus-ring-width) var(--colors-error);
   }
-}
-
-/* Prevent extra focus emphasis on invalid floating inputs */
-.floatingInput.invalid:focus {
-  border-width: var(--border-width);
-  border-color: var(--colors-error);
-  box-shadow: none;
 }
 
 .invalidWrapper .passwordToggle {

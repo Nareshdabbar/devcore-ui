@@ -1,3 +1,4 @@
+
 .wrapper {
   display: flex;
   flex-direction: column;
@@ -37,23 +38,26 @@
   min-width: 0;
   box-sizing: border-box;
   padding: var(--spacing-sm) var(--spacing-md);
+
   border: var(--border-width) var(--border-style) var(--colors-border);
   border-radius: var(--radius-md);
+
   background-color: var(--colors-surface);
   color: var(--colors-textPrimary);
+
   font-size: var(--typography-body-fontSize);
   line-height: var(--typography-body-lineHeight);
   font-family: var(--typography-fontFamily);
+
   cursor: pointer;
+
   transition:
     border-color var(--motion-fast) var(--motion-easing),
-    box-shadow var(--motion-fast) var(--motion-easing),
     background-color var(--motion-fast) var(--motion-easing);
 
-  &:focus-visible {
+  &:focus {
     outline: none;
     border-color: var(--colors-focus);
-    box-shadow: 0 0 0 var(--focus-ring-width) var(--colors-focus);
   }
 
   &:disabled {
@@ -80,14 +84,19 @@
   top: 50%;
   left: var(--spacing-md);
   z-index: 1;
+
   transform: translateY(-50%);
   padding: 0;
+
   background-color: var(--colors-surface);
   color: var(--colors-textSecondary);
+
   font-size: var(--typography-body-fontSize);
   font-weight: var(--typography-body-fontWeight);
   line-height: var(--typography-body-lineHeight);
+
   pointer-events: none;
+
   transition:
     top var(--motion-fast) var(--motion-easing),
     left var(--motion-fast) var(--motion-easing),
@@ -97,8 +106,8 @@
     color var(--motion-fast) var(--motion-easing);
 }
 
-.floatingSelect:focus+.floatingLabel,
-.floatingSelect.hasValue+.floatingLabel {
+.floatingSelect:focus + .floatingLabel,
+.floatingSelect.hasValue + .floatingLabel {
   top: 0;
   left: var(--spacing-sm);
   transform: translateY(-50%);
@@ -129,17 +138,9 @@
 .invalid {
   border-color: var(--colors-error);
 
-  &:focus-visible {
+  &:focus {
     border-color: var(--colors-error);
-    box-shadow: 0 0 0 var(--focus-ring-width) var(--colors-error);
   }
-}
-
-
-/* Prevent extra focus emphasis on invalid floating selects */
-.floatingSelect.invalid:focus-visible {
-  border-color: var(--colors-error);
-  box-shadow: none;
 }
 
 .error {
