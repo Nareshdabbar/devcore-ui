@@ -264,6 +264,13 @@
   }
 }
 
+/* Prevent extra focus emphasis on invalid floating inputs */
+.floatingInput.invalid:focus {
+  border-width: var(--border-width);
+  border-color: var(--colors-error);
+  box-shadow: none;
+}
+
 .invalidWrapper .passwordToggle {
   color: var(--colors-error);
 }

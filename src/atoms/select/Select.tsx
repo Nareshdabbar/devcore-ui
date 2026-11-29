@@ -11,10 +11,12 @@ export interface SelectOption {
 }
 
 export type SelectGap = "xs" | "sm" | "md" | "lg";
+export type SelectLabelMode = "default" | "floating";
 
-export interface SelectProps
-  extends React.SelectHTMLAttributes<HTMLSelectElement> {
+export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: React.ReactNode;
+  labelMode?: SelectLabelMode;
+  placeholder?: string;
   error?: string;
   helperText?: string;
   options?: SelectOption[];
@@ -24,6 +26,8 @@ export interface SelectProps
 
 const Select = ({
   label,
+  labelMode = "default",
+  placeholder,
   error,
   helperText,
   options,
@@ -31,8 +35,12 @@ const Select = ({
   className,
   wrapperClassName,
   required,
+  disabled,
   id,
   gap = "xs",
+  value,
+  defaultValue,
+  onChange,
   ...props
 }: SelectProps) => {
   const generatedId = React.useId();
@@ -41,33 +49,43 @@ const Select = ({
   const errorId = `${selectId}-error`;
   const helperId = `${selectId}-helper`;
 
-  const ariaDescribedBy = [
-    error && errorId,
-    helperText && !error && helperId,
-  ]
+  const isFloating = labelMode === "floating" && Boolean(label);
+
+  const [internalValue, setInternalValue] = React.useState(
+    String(value ?? defaultValue ?? ""),
+  );
+
+  const currentValue = value !== undefined ? String(value) : internalValue;
+
+  const hasValue = currentValue !== "";
+
+  const ariaDescribedBy = [error && errorId, helperText && !error && helperId]
     .filter(Boolean)
     .join(" ");
+
+  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    if (value === undefined) {
+      setInternalValue(event.target.value);
+    }
+
+    onChange?.(event);
+  };
 
   return (
     <div
       className={clsx(
         styles.wrapper,
         styles[`gap-${gap}`],
+        isFloating && styles.floatingWrapper,
         wrapperClassName,
       )}
     >
-      {label && (
-        <label
-          className={styles.label}
-          htmlFor={selectId}
-        >
+      {label && !isFloating && (
+        <label className={styles.label} htmlFor={selectId}>
           {label}
 
           {required && (
-            <span
-              className={styles.required}
-              aria-hidden="true"
-            >
+            <span className={styles.required} aria-hidden="true">
               *
             </span>
           )}
@@ -75,17 +93,33 @@ const Select = ({
       )}
 
       <select
+        {...props}
         id={selectId}
         required={required}
+        disabled={disabled}
+        value={value}
+        defaultValue={
+          value === undefined
+            ? (defaultValue ?? (isFloating ? "" : undefined))
+            : undefined
+        }
+        onChange={handleChange}
         aria-invalid={error ? "true" : undefined}
         aria-describedby={ariaDescribedBy || undefined}
         className={clsx(
           styles.select,
+          isFloating && styles.floatingSelect,
+          isFloating && hasValue && styles.hasValue,
           error && styles.invalid,
           className,
         )}
-        {...props}
       >
+        {isFloating && (
+          <option value="" disabled>
+            {placeholder ?? " "}
+          </option>
+        )}
+
         {options
           ? options.map((option) => (
               <option
@@ -99,21 +133,29 @@ const Select = ({
           : children}
       </select>
 
-      {error && (
-        <div
-          className={styles.error}
-          id={errorId}
-          role="alert"
+      {isFloating && (
+        <label
+          className={clsx(
+            styles.floatingLabel,
+            required && styles.floatingRequired,
+            disabled && styles.disabledLabel,
+          )}
+          htmlFor={selectId}
         >
+          {label}
+
+          {required && <span aria-hidden="true">*</span>}
+        </label>
+      )}
+
+      {error && (
+        <div className={styles.error} id={errorId} role="alert">
           {error}
         </div>
       )}
 
       {helperText && !error && (
-        <div
-          className={styles.helperText}
-          id={helperId}
-        >
+        <div className={styles.helperText} id={helperId}>
           {helperText}
         </div>
       )}
