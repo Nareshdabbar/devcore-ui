@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.3.14](https://github.com/Nareshdabbar/devcore-ui/compare/v1.3.13...v1.3.14) (2026-11-29)
+
 ### [1.3.13](https://github.com/Nareshdabbar/devcore-ui/compare/v1.3.12...v1.3.13) (2026-10-18)
 
 
