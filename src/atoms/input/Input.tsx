@@ -5,9 +5,11 @@ import clsx from "clsx";
 import styles from "./Input.module.scss";
 
 export type InputGap = "xs" | "sm" | "md" | "lg";
+export type InputLabelMode = "default" | "floating";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
+  labelMode?: InputLabelMode;
   error?: string;
   helperText?: string;
   wrapperClassName?: string;
@@ -59,6 +61,7 @@ const DefaultHidePasswordIcon = () => (
 
 const Input = ({
   label,
+  labelMode = "default",
   id,
   error,
   helperText,
@@ -76,6 +79,7 @@ const Input = ({
   passwordHideIcon,
   passwordShowLabel = "Show password",
   passwordHideLabel = "Hide password",
+  placeholder,
   ...props
 }: InputProps) => {
   const generatedId = React.useId();
@@ -85,8 +89,9 @@ const Input = ({
 
   const isPasswordInput = type === "password";
   const passwordToggleEnabled = showPasswordToggle && isPasswordInput;
-
   const inputType = passwordToggleEnabled && passwordVisible ? "text" : type;
+
+  const isFloating = labelMode === "floating" && Boolean(label);
 
   const errorId = `${inputId}-error`;
   const helperId = `${inputId}-helper`;
@@ -95,25 +100,31 @@ const Input = ({
     .filter(Boolean)
     .join(" ");
 
+  const labelContent = (
+    <>
+      {label}
+      {required && (
+        <span className={styles.required} aria-hidden="true">
+          *
+        </span>
+      )}
+    </>
+  );
+
   return (
     <div
       className={clsx(styles.wrapper, styles[`gap-${gap}`], wrapperClassName)}
     >
-      {label && (
+      {label && !isFloating && (
         <label className={styles.label} htmlFor={inputId}>
-          {label}
-
-          {required && (
-            <span className={styles.required} aria-hidden="true">
-              *
-            </span>
-          )}
+          {labelContent}
         </label>
       )}
 
       <div
         className={clsx(
           styles.inputWrapper,
+          isFloating && styles.floatingWrapper,
           error && styles.invalidWrapper,
           disabled && styles.disabledWrapper,
           readOnly && styles.readOnlyWrapper,
@@ -135,13 +146,29 @@ const Input = ({
           aria-describedby={ariaDescribedBy || undefined}
           className={clsx(
             styles.input,
+            isFloating && styles.floatingInput,
             error && styles.invalid,
             leftIcon && styles.hasLeftIcon,
             (rightIcon || passwordToggleEnabled) && styles.hasRightIcon,
             className,
           )}
           {...props}
+          placeholder={isFloating ? (placeholder ?? " ") : placeholder}
         />
+
+        {isFloating && (
+          <label
+            className={clsx(
+              styles.label,
+              styles.floatingLabel,
+              error && styles.floatingLabelError,
+              disabled && styles.floatingLabelDisabled,
+            )}
+            htmlFor={inputId}
+          >
+            {labelContent}
+          </label>
+        )}
 
         {rightIcon && (
           <span className={styles.rightIcon} aria-hidden="true">
