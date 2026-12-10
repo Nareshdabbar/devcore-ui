@@ -100,3 +100,55 @@
   margin-left: var(--spacing-xxs);
   color: var(--colors-error);
 }
+.floatingWrapper {
+  position: relative;
+  margin-top: calc(var(--spacing-xs) + 2px);
+}
+
+.floatingTextarea {
+  padding: var(--spacing-md);
+
+  &:not(:focus)::placeholder {
+    opacity: 0;
+  }
+
+  &:focus + .floatingLabel,
+  &:not(:placeholder-shown) + .floatingLabel {
+    top: 0;
+    left: var(--spacing-sm);
+    padding-inline: var(--spacing-xs);
+    font-size: var(--typography-caption-fontSize);
+  }
+
+  &:focus + .floatingLabel {
+    color: var(--colors-focus);
+  }
+
+  &.invalid + .floatingLabel {
+    color: var(--colors-error);
+  }
+
+  &:disabled + .floatingLabel {
+    color: var(--colors-textDisabled);
+  }
+}
+
+.floatingLabel {
+  position: absolute;
+  top: calc(var(--spacing-md) + 0.75em);
+  left: var(--spacing-md);
+  max-width: calc(100% - 2 * var(--spacing-md));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateY(-50%);
+  background: var(--colors-surface);
+  color: var(--colors-textSecondary);
+  font-size: var(--typography-body-fontSize);
+  line-height: 1;
+  pointer-events: none;
+  transition:
+    top var(--motion-fast) var(--motion-easing),
+    left var(--motion-fast) var(--motion-easing),
+    font-size var(--motion-fast) var(--motion-easing);
+}

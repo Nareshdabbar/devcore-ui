@@ -148,7 +148,28 @@ Reusable checkbox with label and native checkbox attributes.
 />
 ```
 
+### AutoSearch
+
+Use AutoSearch for a text field with filtered suggestions. It shares Input’s label and validation props. Each option needs a unique value and a display label.
+
+```tsx
+<AutoSearch
+  label="City"
+  labelMode="floating"
+  name="city"
+  minQueryLength={1}
+  options={[
+    { value: "chennai", label: "Chennai" },
+    { value: "pune", label: "Pune" },
+  ]}
+/>
+```
+
+The input value is the displayed text. Use `value` with `onValueChange` for controlled text, or `onOptionSelect` to receive the selected option’s value and label. Use arrow keys to move through suggestions, Enter to select, and Escape to close.
+
 ### Textarea
+
+Use `labelMode="floating"` to match the floating labels on Input and Select.
 
 Multi-line input with label, helper text, error state, and native textarea attributes.
 

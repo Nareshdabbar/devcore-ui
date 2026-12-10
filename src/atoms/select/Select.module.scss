@@ -60,6 +60,10 @@
     border-color: var(--colors-focus);
   }
 
+  &:focus-visible {
+    outline: var(--focus-ring-width) var(--border-style) var(--colors-focus);
+    outline-offset: var(--border-width);
+  }
   &:disabled {
     background-color: var(--colors-background);
     color: var(--colors-textDisabled);
@@ -71,16 +75,26 @@
 /* Floating label */
 
 .floatingWrapper {
+  // Keep the label centered on the control row when feedback adds another row.
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .floatingSelect {
+  grid-area: 1 / 1;
+  min-height: var(--components-control-height-md, 48px);
   padding-top: var(--spacing-md);
   padding-bottom: var(--spacing-md);
 }
 
 .floatingLabel {
   position: absolute;
+  grid-area: 1 / 1;
+  max-width: calc(100% - 2 * var(--spacing-md) - 1em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   top: 50%;
   left: var(--spacing-md);
   z-index: 1;
@@ -106,8 +120,7 @@
     color var(--motion-fast) var(--motion-easing);
 }
 
-.floatingSelect:focus + .floatingLabel,
-.floatingSelect.hasValue + .floatingLabel {
+.floatingSelect:where(:focus, .raised, :has(option:checked:not([value='']))) + .floatingLabel {
   top: 0;
   left: var(--spacing-sm);
   transform: translateY(-50%);
@@ -121,7 +134,6 @@
 }
 
 .floatingRequired {
-  color: inherit;
 
   span {
     margin-left: 2px;
@@ -129,14 +141,22 @@
   }
 }
 
-.hasValue {
-  // State class used by the floating label selector.
+.floatingSelect.invalid + .floatingLabel {
+  color: var(--colors-error);
+}
+
+.floatingSelect:disabled + .floatingLabel {
+  color: var(--colors-textDisabled);
 }
 
 /* Validation */
 
 .invalid {
   border-color: var(--colors-error);
+
+  &:focus-visible {
+    outline-color: var(--colors-error);
+  }
 
   &:focus {
     border-color: var(--colors-error);

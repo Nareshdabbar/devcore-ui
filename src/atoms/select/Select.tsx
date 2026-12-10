@@ -40,7 +40,10 @@ const Select = ({
   gap = "xs",
   value,
   defaultValue,
-  onChange,
+  multiple,
+  size,
+  "aria-describedby": describedBy,
+  "aria-invalid": ariaInvalid,
   ...props
 }: SelectProps) => {
   const generatedId = React.useId();
@@ -51,25 +54,11 @@ const Select = ({
 
   const isFloating = labelMode === "floating" && Boolean(label);
 
-  const [internalValue, setInternalValue] = React.useState(
-    String(value ?? defaultValue ?? ""),
-  );
-
-  const currentValue = value !== undefined ? String(value) : internalValue;
-
-  const hasValue = currentValue !== "";
-
-  const ariaDescribedBy = [error && errorId, helperText && !error && helperId]
+  const isListbox = multiple || (size !== undefined && size > 1);
+  const showEmptyOption = isFloating && !isListbox;
+  const ariaDescribedBy = [describedBy, error && errorId, helperText && !error && helperId]
     .filter(Boolean)
     .join(" ");
-
-  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    if (value === undefined) {
-      setInternalValue(event.target.value);
-    }
-
-    onChange?.(event);
-  };
 
   return (
     <div
@@ -97,24 +86,25 @@ const Select = ({
         id={selectId}
         required={required}
         disabled={disabled}
+        multiple={multiple}
+        size={size}
         value={value}
         defaultValue={
           value === undefined
-            ? (defaultValue ?? (isFloating ? "" : undefined))
+            ? (defaultValue ?? (showEmptyOption ? "" : undefined))
             : undefined
         }
-        onChange={handleChange}
-        aria-invalid={error ? "true" : undefined}
+        aria-invalid={error ? true : ariaInvalid}
         aria-describedby={ariaDescribedBy || undefined}
         className={clsx(
           styles.select,
           isFloating && styles.floatingSelect,
-          isFloating && hasValue && styles.hasValue,
+          isFloating && (isListbox || Boolean(placeholder?.trim())) && styles.raised,
           error && styles.invalid,
           className,
         )}
       >
-        {isFloating && (
+        {showEmptyOption && (
           <option value="" disabled>
             {placeholder ?? " "}
           </option>

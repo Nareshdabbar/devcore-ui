@@ -55,6 +55,11 @@
     border-color: var(--colors-focus);
   }
 
+  &:focus-visible {
+    outline: var(--focus-ring-width) var(--border-style) var(--colors-focus);
+    outline-offset: var(--border-width);
+  }
+
   &:disabled {
     background: var(--colors-background);
     color: var(--colors-textDisabled);
@@ -173,6 +178,11 @@
   );
 }
 
+.floatingInput.hasLeftIcon:placeholder-shown:not(:focus) + .floatingLabel {
+  left: calc(var(--spacing-md) + var(--input-icon-size, var(--spacing-lg)) + var(--input-icon-gap, var(--spacing-sm)));
+  max-width: calc(100% - 2 * var(--spacing-xl));
+}
+
 .hasRightIcon {
   padding-right: calc(
     var(--spacing-md) +
@@ -201,6 +211,16 @@
 
 .rightIcon {
   right: var(--spacing-md);
+}
+
+.twoRightControls {
+  .input {
+    padding-right: calc(var(--spacing-md) + var(--components-control-height-sm) + var(--input-icon-size, var(--spacing-lg)) + var(--input-icon-gap, var(--spacing-sm)));
+  }
+
+  .rightIcon {
+    right: calc(var(--spacing-sm) + var(--components-control-height-sm) + var(--input-icon-gap, var(--spacing-sm)));
+  }
 }
 
 /* Password toggle */
@@ -254,6 +274,10 @@
   &:focus {
     border-color: var(--colors-error);
   }
+}
+
+.invalid:focus-visible {
+  outline-color: var(--colors-error);
 }
 
 .invalidWrapper .passwordToggle {

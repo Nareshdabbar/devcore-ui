@@ -80,6 +80,8 @@ const Input = ({
   passwordShowLabel = "Show password",
   passwordHideLabel = "Hide password",
   placeholder,
+  "aria-describedby": describedBy,
+  "aria-invalid": ariaInvalid,
   ...props
 }: InputProps) => {
   const generatedId = React.useId();
@@ -96,7 +98,7 @@ const Input = ({
   const errorId = `${inputId}-error`;
   const helperId = `${inputId}-helper`;
 
-  const ariaDescribedBy = [error && errorId, helperText && !error && helperId]
+  const ariaDescribedBy = [describedBy, error && errorId, helperText && !error && helperId]
     .filter(Boolean)
     .join(" ");
 
@@ -128,6 +130,7 @@ const Input = ({
           error && styles.invalidWrapper,
           disabled && styles.disabledWrapper,
           readOnly && styles.readOnlyWrapper,
+          rightIcon && passwordToggleEnabled && styles.twoRightControls,
         )}
       >
         {leftIcon && (
@@ -142,7 +145,7 @@ const Input = ({
           required={required}
           disabled={disabled}
           readOnly={readOnly}
-          aria-invalid={error ? "true" : undefined}
+          aria-invalid={error ? true : ariaInvalid}
           aria-describedby={ariaDescribedBy || undefined}
           className={clsx(
             styles.input,
@@ -153,7 +156,7 @@ const Input = ({
             className,
           )}
           {...props}
-          placeholder={isFloating ? (placeholder ?? " ") : placeholder}
+          placeholder={isFloating ? (placeholder || " ") : placeholder}
         />
 
         {isFloating && (
@@ -180,6 +183,7 @@ const Input = ({
           <button
             type="button"
             className={styles.passwordToggle}
+            aria-controls={inputId}
             onClick={() => setPasswordVisible((visible) => !visible)}
             disabled={disabled}
             tabIndex={disabled ? -1 : 0}

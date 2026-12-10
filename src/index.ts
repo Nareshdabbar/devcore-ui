@@ -20,6 +20,7 @@ export {
   Radio,
   RadioGroup,
   EmptyState,
+  AutoSearch,
 } from "./atoms";
 
 // Atom types
@@ -27,17 +28,22 @@ export {
 export type {
   InputProps,
   InputGap,
+  InputLabelMode,
   ButtonProps,
   ButtonVariant,
   ButtonSize,
   SelectProps,
   SelectOption,
   SelectGap,
+  SelectLabelMode,
   CheckboxProps,
   CheckboxDirection,
   CheckboxGap,
   TextareaProps,
   TextareaGap,
+  TextareaLabelMode,
+  AutoSearchProps,
+  AutoSearchOption,
   LabelProps,
   TextProps,
   TextColor,

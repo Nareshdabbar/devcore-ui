@@ -2,6 +2,7 @@ export {
   default as Input,
   type InputProps,
   type InputGap,
+  type InputLabelMode,
 } from "./input/Input";
 
 export {
@@ -16,6 +17,7 @@ export {
   type SelectProps,
   type SelectOption,
   type SelectGap,
+  type SelectLabelMode,
 } from "./select/Select";
 
 export {
@@ -29,6 +31,7 @@ export {
   default as Textarea,
   type TextareaProps,
   type TextareaGap,
+  type TextareaLabelMode,
 } from "./textarea/Textarea";
 
 export {
@@ -103,3 +106,8 @@ export {
   default as EmptyState,
   type EmptyStateProps,
 } from "./empty-state/EmptyState";
+export {
+  default as AutoSearch,
+  type AutoSearchProps,
+  type AutoSearchOption,
+} from "./auto-search/AutoSearch";
