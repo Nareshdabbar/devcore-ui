@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.3.19](https://github.com/Nareshdabbar/devcore-ui/compare/v1.3.18...v1.3.19) (2026-12-26)
+
+
+### Bug Fixes
+
+* keep controlled modals open during React effect replay ([dde3ad0](https://github.com/Nareshdabbar/devcore-ui/commit/dde3ad06be594b2dd772801c01d3342be795c1ee))
+
 ### [1.3.18](https://github.com/Nareshdabbar/devcore-ui/compare/v1.3.17...v1.3.18) (2026-12-10)
 
 ### [1.3.17](https://github.com/Nareshdabbar/devcore-ui/compare/v1.3.16...v1.3.17) (2026-12-10)
