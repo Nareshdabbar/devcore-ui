@@ -76,7 +76,6 @@ const Modal = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
-  const wasOpenRef = useRef(false);
   const onCloseRef = useRef(onClose);
 
   onCloseRef.current = onClose;
@@ -90,31 +89,24 @@ const Modal = ({
 
     if (open && !dialog.open) {
       dialog.showModal();
-      wasOpenRef.current = true;
     } else if (!open && dialog.open) {
-      wasOpenRef.current = false;
       dialog.close();
     }
 
-    return () => {
-      if (dialog.open) {
-        dialog.close();
-      }
-    };
+    // React can replay effects in Strict Mode. Closing during cleanup queues
+    // a native close event that can dismiss a newly reopened dialog.
+    // Removing the dialog from the DOM already removes it from the top layer.
   }, [open]);
 
   const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
-    if (!closeOnEscape) {
-      event.preventDefault();
-      return;
-    }
-
-    onCloseRef.current();
+    // The parent owns open state; avoid a second callback from native close.
+    event.preventDefault();
+    if (closeOnEscape) onCloseRef.current();
   };
 
   const handleClose = () => {
-    if (wasOpenRef.current) {
-      wasOpenRef.current = false;
+    // Ignore controlled closes and stale close events after reopening.
+    if (open && dialogRef.current && !dialogRef.current.open) {
       onCloseRef.current();
     }
   };
